@@ -410,7 +410,14 @@ function renderPractice() {
         <button data-action="skip">Skip <kbd>S</kbd></button></div>`}
     </section>
     <aside class="side">${renderHints(q)}</aside>
-  </div>`;
+  </div>
+  <nav class="mobilebar">
+    <button data-action="back" ${S.pos === 0 ? 'disabled' : ''} aria-label="Previous question">←</button>
+    <button data-action="m-hint">${c.submitted ? 'Patterns' : hintsLeft(q) ? 'Hint' : 'Hints'}</button>
+    ${c.submitted ? '<button class="primary go" data-action="next">Next</button>'
+      : `<button class="primary go" data-action="submit" ${c.selected ? '' : 'disabled'}>Submit</button>`}
+    <button data-action="next" aria-label="${c.submitted ? 'Next question' : 'Skip question'}">→</button>
+  </nav>`;
 }
 
 // ---------- rendering: patterns library
@@ -493,18 +500,18 @@ function renderProgress() {
         (${pct(clean.filter((a) => a.correct).length, clean.length)} without hints, on ${clean.length}).
         LawHub history: <strong>${pct(lhRight, lhAll)}</strong> right on ${lhAll} LR questions; ${lhAll - lhRight} missed.</p></div>
     <div class="panel"><h2>By question type</h2>
-      <p class="muted" style="margin-top:0;font-size:13px">Weakest on LawHub first. “Drill misses” queues the questions you missed or flagged there.</p>
-      <table class="data"><thead><tr><th>Type</th><th class="num">Questions</th><th class="num">LawHub right</th><th class="num">LawHub missed</th><th class="num">Here right</th><th class="num">Here, no hints</th><th class="num">Avg time</th><th></th></tr></thead>
-      <tbody>${rows.map((r) => `<tr><td>${esc(r.t.label)}</td><td class="num">${r.n}</td><td class="num">${pct(r.lhRight, r.lhAll)}</td><td class="num">${r.lhMiss}</td>
+      <p class="muted" style="margin-top:0;font-size:13px">Weakest on LawHub first. Select a type to drill the questions you missed or flagged there.</p>
+      <table class="data bytype"><thead><tr><th>Type</th><th class="num">Questions</th><th class="num">LawHub right</th><th class="num">LawHub missed</th><th class="num">Here right</th><th class="num">Here, no hints</th><th class="num">Avg time</th><th></th></tr></thead>
+      <tbody>${rows.map((r) => `<tr><td><button class="linkish" data-action="drill-type" data-key="${r.t.key}" title="Drill the ones you missed or flagged">${esc(r.t.label)}</button></td><td class="num">${r.n}</td><td class="num">${pct(r.lhRight, r.lhAll)}</td><td class="num">${r.lhMiss}</td>
         <td class="num">${r.mine.length ? `${pct(r.mine.filter((a) => a.correct).length, r.mine.length)} of ${r.mine.length}` : '—'}</td>
         <td class="num">${r.clean.length ? `${pct(r.clean.filter((a) => a.correct).length, r.clean.length)} of ${r.clean.length}` : '—'}</td>
         <td class="num">${r.mine.length ? clock(r.avg) : '—'}</td>
         <td class="num"><button class="small" data-action="drill-type" data-key="${r.t.key}">Drill misses</button></td></tr>`).join('')}</tbody></table></div>
     <div class="panel"><h2>By pattern</h2>
-      <table class="data"><thead><tr><th>Pattern</th><th class="num">Linked questions</th><th class="num">Right on those</th><th class="num">Times revealed as a hint</th></tr></thead>
+      <table class="data bypattern"><thead><tr><th>Pattern</th><th class="num">Linked questions</th><th class="num">Right on those</th><th class="num">Times revealed as a hint</th></tr></thead>
       <tbody>${patternRows || '<tr><td class="muted">No patterns yet.</td></tr>'}</tbody></table></div>
     <div class="panel"><h2>Recent attempts</h2>
-      ${recent ? `<table class="data"><thead><tr><th>When</th><th>Question</th><th>Type</th><th>Result</th><th class="num">Time</th><th class="num">Hints</th></tr></thead><tbody>${recent}</tbody></table>` : '<p class="muted" style="margin:0">Nothing answered here yet.</p>'}
+      ${recent ? `<table class="data recent"><thead><tr><th>When</th><th>Question</th><th>Type</th><th>Result</th><th class="num">Time</th><th class="num">Hints</th></tr></thead><tbody>${recent}</tbody></table>` : '<p class="muted" style="margin:0">Nothing answered here yet.</p>'}
       <p class="muted" style="font-size:12px;margin-bottom:0">${last.size} distinct questions attempted here.</p></div>
     ${dataPanel}
   </div>`;
@@ -629,6 +636,16 @@ function go(delta) {
 }
 const next = () => go(1);
 const back = () => go(-1);
+const hintsLeft = (q) => S.cur.hint < 1 + matchesFor(q).length;
+/** Small screens: the hints sit below the question, so reveal the next one and bring it into view. */
+function mobileHint() {
+  const c = S.cur;
+  if (!c) return;
+  if (!c.submitted) revealHint();
+  const side = $('.side');
+  const target = c.submitted || c.hint <= 1 ? side : side.querySelector('.rung:last-of-type') || side;
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 function revealHint() {
   const c = S.cur;
   if (!c || c.submitted) return;
@@ -650,6 +667,7 @@ const actions = {
   strike: (el) => { const c = S.cur; const l = el.dataset.letter; if (c.out.has(l)) c.out.delete(l); else { c.out.add(l); if (c.selected === l) c.selected = null; } render(); },
   submit, next, back, skip: next,
   hint: revealHint,
+  'm-hint': mobileHint,
   restart: () => { rebuildQueue(false); render(); },
   star: async () => { const id = S.cur.qid; await saveMeta(id, { star: !(S.qmeta[id] && S.qmeta[id].star) }); render(); },
   'open-pattern': (el) => { S.cur.open.add(el.dataset.id); render(); },
