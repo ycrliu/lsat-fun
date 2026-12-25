@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LR Pattern Trainer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232f4fa8%27/%3E%3Cpath d=%27M8 16h13m-5-6 6 6-6 6%27 stroke=%27white%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">LR Pattern Trainer</div>
+  <nav id="tabs">
+    <button data-action="view" data-view="practice">Practice</button>
+    <button data-action="view" data-view="patterns">Patterns</button>
+    <button data-action="view" data-view="progress">Progress</button>
+  </nav>
+  <button class="ghost keys-btn" data-action="keys" title="Keyboard shortcuts">?</button>
+</header>
+<main id="main"><p class="muted pad">Loading questions…</p></main>
+<dialog id="editor"></dialog>
+<dialog id="keys">
+  <h2>Keyboard shortcuts</h2>
+  <table class="keys">
+    <tr><td><kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd></td><td>Select an answer</td></tr>
+    <tr><td><kbd>Shift</kbd> + <kbd>A</kbd>–<kbd>E</kbd></td><td>Cross out an answer</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Submit, then go to the next question</td></tr>
+    <tr><td><kbd>H</kbd></td><td>Reveal the next hint</td></tr>
+    <tr><td><kbd>S</kbd></td><td>Skip this question</td></tr>
+    <tr><td><kbd>P</kbd></td><td>New pattern from this question (after answering)</td></tr>
+  </table>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

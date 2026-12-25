@@ -1,0 +1,8 @@
+# Imported LSAC questions (copyrighted) and your LawHub history. Built locally by
+# scripts/import_tests.py and uploaded by `vercel deploy`, but kept out of git.
+web/data/
+
+.vercel
+.DS_Store
+__pycache__/
+node_modules/

@@ -1,0 +1,488 @@
+{
+  "patterns": [
+    {
+      "id": "most-arrow",
+      "title": "→m (most) can't be contraposed or chained",
+      "qtypes": [],
+      "signals": [
+        "quantifier"
+      ],
+      "keywords": [
+        "most",
+        "majority",
+        "usually"
+      ],
+      "cue": "A \"most\" statement (A→mB) shows up in the stimulus or the answer choices.",
+      "method": "Legal moves from A→mB:\n- \"some B are A\"\n- If B→C, then A→mC",
+      "trap": "You can never contrapose →m. You can never chain it either: A→mB and B→mC do not get you \"some A are C\", let alone A→mC.",
+      "notes": "",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "na-bridge",
+      "title": "NA Bridge",
+      "qtypes": [
+        "na"
+      ],
+      "signals": [
+        "conditional"
+      ],
+      "keywords": [
+        "unless",
+        "only if"
+      ],
+      "cue": "The conclusion has a term that doesn't appear in the premises (the RHS of the conclusion cond). This often works out to an implied cond in the premises and a cond in the conclusion, with a missing bridge.",
+      "method": "Identify the bridge between the premise and the conclusion.\n1. First eliminate all non-cond ACs.\n2. The bridge from premise to conclusion is usually RHS(premise)→RHS(conclusion).\n3. Translate each remaining AC (\"X unless Y\" = !Y→X) and check its direction.",
+      "trap": "The reversed bridge. An \"unless\" / \"only if\" AC can have the right two terms and the wrong direction — translate before you judge it.",
+      "notes": "Worked example (web / scientific papers):\nW = web, S = rely exclusively on scientific papers, H = do more harm than good\nPremise gives W→!S, conclusion claims W→H, so we need !S→H\n**B: H unless S = !H→S = !S→H (correct)**\nE: H only if !S = H→!S (wrong direction)",
+      "examples": [
+        {
+          "qid": "PT141-S2-Q20",
+          "note": "I = improved soil, G = grow alfalfa, aC = abandon chemical fertilizers\nPremise gives I→G, conclusion claims I→aC, so we need G→aC\nA: aC→G\n**E: !G unless aC = G→aC (correct)**"
+        }
+      ],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "sa-chain",
+      "title": "SA Conditional Chain",
+      "qtypes": [
+        "sa"
+      ],
+      "signals": [
+        "conditional"
+      ],
+      "keywords": [
+        "unless",
+        "only if"
+      ],
+      "cue": "The premises give a fact plus a conditional, and the conclusion is a term the chain doesn't reach yet.",
+      "method": "1. Write the premises and contrapose so the given fact starts the chain.\n2. Find the AC that links the end of the chain to the conclusion.\n3. Plug it in and run the chain from the fact to the conclusion.",
+      "trap": "",
+      "notes": "Worked example:\nI = development of insights, S = social, IE = ineffective.\nAs premises we have !S and I→S = !S→!I.\nWe want to show IE.\nD gives us: IE unless I = !I→IE.\nWe have !S→!I and plugging in D we have !S→!I→IE. We have !S hence we have IE.",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "strengthen-three",
+      "title": "Strengthen / Resolve: bridge, defender, or evidence",
+      "qtypes": [
+        "strengthen",
+        "resolve"
+      ],
+      "signals": [],
+      "keywords": [],
+      "cue": "Any Strengthen or Resolve stem. The right answer is usually one of three kinds.",
+      "method": "Usually one of three:\n- **Bridge** (go from premise to conclusion)\n- **Defender** (block alternative explanations)\n- **Adding evidence**",
+      "trap": "",
+      "notes": "Examples:\n- Go from proportion to absolute value\n- Correlation vs causation (show the correlation relationship is causal)\n- Sample vs survey (show it's representative)\n- Analogy (strengthen by showing a comparable example)",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "fact-premise",
+      "title": "A scientific-fact premise is still just a premise",
+      "qtypes": [
+        "strengthen",
+        "weaken"
+      ],
+      "signals": [
+        "causal"
+      ],
+      "keywords": [],
+      "cue": "A premise that looks like a scientific fact.",
+      "method": "It is ultimately still a premise and goes above the inference line. Like any other premise it can be neutralized or rejected by another statement.\nApply DeMorgan to get the conclusion, and put the premises above the line.",
+      "trap": "",
+      "notes": "",
+      "examples": [
+        {
+          "qid": "PT105-S1-Q19",
+          "note": "1) C14 extracted by life from the atmosphere\n2) C14 found in the 1.2bn-year-old rocks\n________________________\n(life began on land = !(life began in ocean))\nOR\nlife reached land more than .5bn years ago"
+        }
+      ],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "model-mechanism",
+      "title": "Model the mechanism: two opposite pushes",
+      "qtypes": [
+        "resolve"
+      ],
+      "signals": [
+        "sample",
+        "comparison"
+      ],
+      "keywords": [],
+      "cue": "Two forces act on the same subjects in opposite directions (the first lawyer \"pushes one way\" and the second lawyer \"pushes the opposite way\").",
+      "method": "Model the mechanism. The AC must give those subjects a trait that responds to both directions.",
+      "trap": "Just looking for an alternate cause makes you miss this. The wrong ACs are either irrelevant or respond to only one direction.",
+      "notes": "",
+      "examples": [
+        {
+          "qid": "PT125-S4-Q21",
+          "note": "First lawyer pushes one way, second lawyer pushes the opposite way. Only C responds both ways. The others are either irrelevant or respond to only one direction."
+        }
+      ],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "confuses-ac",
+      "title": "Stay away from \"confuses A with B\" answer choices",
+      "qtypes": [
+        "flaw",
+        "weaken"
+      ],
+      "signals": [],
+      "keywords": [
+        "confuses"
+      ],
+      "cue": "An AC of the form \"confuses [claim/entity A] with [claim/entity B]\".",
+      "method": "Stay the fuck away. The right answer actually uses flaw language (e.g. statistics→part/whole, statistics→selection bias).",
+      "trap": "This AC doesn't state a flaw. It just messily bundles together the two entities in the right answer, causing everyone to jump on it.",
+      "notes": "",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "corr-cause-alt",
+      "title": "Correlation → causation: alternate explanation",
+      "qtypes": [
+        "flaw",
+        "weaken",
+        "strengthen"
+      ],
+      "signals": [
+        "correlation",
+        "causal",
+        "sample"
+      ],
+      "keywords": [],
+      "cue": "The argument jumps from a correlation or coincidence to causation. The author *implicitly* assumes there are no valid alternative hypotheses.",
+      "method": "Weaken / Flaw: find the alternate explanation — a confounder, reverse causation, or coincidence.\nStrengthen by:\n- Ensuring chronology\n- *Explicitly* blocking alternative hypotheses: add a control group, kill a confounder, imply a causal link",
+      "trap": "Illusory inconsistencies: an AC that offers an example that appears to contradict the overall correlation but, alone, does not contradict a statistical trend.",
+      "notes": "",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "corr-cause-reverse",
+      "title": "Correlation → causation: reverse causation",
+      "qtypes": [
+        "flaw",
+        "weaken"
+      ],
+      "signals": [
+        "correlation",
+        "causal"
+      ],
+      "keywords": [],
+      "cue": "Argument states an A, B correlation and infers A→B causation.",
+      "method": "The answer kills it with B→A reverse causation.",
+      "trap": "",
+      "notes": "",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "strength-of-claim",
+      "title": "Strength of claim",
+      "qtypes": [
+        "flaw",
+        "weaken"
+      ],
+      "signals": [
+        "evidence_absence",
+        "belief"
+      ],
+      "keywords": [
+        "any",
+        "certainly",
+        "never",
+        "always",
+        "no evidence"
+      ],
+      "cue": "The conclusion is stronger than the premises allow.",
+      "method": "Check which jump it makes:\n- Universality (\"any\") in conclusion vs truth that reveals it's weaker than universal\n- Possibility to certainty\n- Treats absence of evidence for a claim as evidence against the claim\n- Belief to fact (or fact to belief)",
+      "trap": "",
+      "notes": "",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "nec-suff",
+      "title": "Necessary / sufficient (set membership)",
+      "qtypes": [
+        "flaw",
+        "weaken",
+        "parallel_flaw"
+      ],
+      "signals": [
+        "conditional"
+      ],
+      "keywords": [],
+      "cue": "A conditional premise, and a conclusion that runs it backwards or negates both sides.",
+      "method": "- Premise A→B, infers B→A (kill with B&!A)\n- Premise A→B, infers !A→!B (kill with !A&B)",
+      "trap": "It might look like corr/cause. \"P(TV|Success) high\" is only one endpoint: for a correlation we need the broader fact that P(TV|Success) > P(TV|Failure). A correlation must be stated; it cannot just be implied from one endpoint of the curve.",
+      "notes": "",
+      "examples": [
+        {
+          "qid": "PT140-S2-Q23",
+          "note": "Tempting to think of this as correlation/causation between TV and success, but it is not. All we have is \"P(TV|Success) high\". It is a sufficient/necessary (set membership) conditional flaw."
+        }
+      ],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "equivocation",
+      "title": "Equivocation",
+      "qtypes": [
+        "flaw",
+        "weaken"
+      ],
+      "signals": [
+        "belief"
+      ],
+      "keywords": [],
+      "cue": "The same term is used with a different or inconsistent definition between premise and conclusion.",
+      "method": "Find the \"ground truth\" definition — for non-everyday terms it will always be given — and compare it to how the conclusion uses the term.",
+      "trap": "",
+      "notes": "Logical flaws / strawman can manifest as equivocation, where the strawman is embedded in the swapped definition.",
+      "examples": [
+        {
+          "qid": "PT107-S3-Q12",
+          "note": "Ground truth for \"religious\" is \"set to music familiar religious texts\" (i.e. based directly on religious texts). Strawman: we compare it to simply a \"divinely inspired\" experience."
+        }
+      ],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "percent-vs-number",
+      "title": "Percent vs raw number",
+      "qtypes": [
+        "flaw",
+        "weaken",
+        "strengthen",
+        "resolve"
+      ],
+      "signals": [
+        "statistics"
+      ],
+      "keywords": [],
+      "cue": "Premises in percentages / proportions and a conclusion in absolute numbers, or the reverse.",
+      "method": "Ask what happened to the size of the whole. Going from proportion to absolute value needs the base.",
+      "trap": "",
+      "notes": "",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "part-whole",
+      "title": "Part / whole",
+      "qtypes": [
+        "flaw",
+        "weaken"
+      ],
+      "signals": [
+        "quantifier"
+      ],
+      "keywords": [
+        "each",
+        "every",
+        "members",
+        "as a whole",
+        "individual"
+      ],
+      "cue": "What is true of a part is taken to be true of the whole, or the other way around.",
+      "method": "Name the direction (part→whole or whole→part) and check whether the property transfers.",
+      "trap": "",
+      "notes": "Whole→part example: a group preference is applied to an individual in the group (first error), and then to literally \"most individuals\" (doubly erroneous).",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "biased-sample",
+      "title": "Biased / unrepresentative sample",
+      "qtypes": [
+        "flaw",
+        "weaken",
+        "strengthen"
+      ],
+      "signals": [
+        "sample"
+      ],
+      "keywords": [],
+      "cue": "A conclusion about a population drawn from a survey, study or sample.",
+      "method": "Ask which groups the conclusion needs, then whether the sample covers them. Self-selected or biased samples are unrepresentative of the ground truth.",
+      "trap": "A sample can be representative of the group it claims but still unrepresentative of the groups needed to make the argument.",
+      "notes": "Melatonin example: you need to also sample younger people to make the claim that \"with age you produce less melatonin.\" Also, the argument doesn't rely on the manufacturers (they do not contribute a premise).",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "rank-vs-count",
+      "title": "Ranking in a distribution ≠ absolute count",
+      "qtypes": [
+        "flaw",
+        "weaken"
+      ],
+      "signals": [
+        "statistics"
+      ],
+      "keywords": [
+        "most common",
+        "second",
+        "leading",
+        "ranked",
+        "more than any other"
+      ],
+      "cue": "A rank in a frequency distribution is used as a proxy for an absolute count in the population.",
+      "method": "You could be ranked 2nd in a frequency distribution and still capture a very small % of the population if there is a large enough unique tail. Quantify that unique tail to evaluate what the rank means.",
+      "trap": "",
+      "notes": "",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "relative-absolute",
+      "title": "Relative to absolute",
+      "qtypes": [
+        "flaw",
+        "weaken"
+      ],
+      "signals": [
+        "comparison"
+      ],
+      "keywords": [],
+      "cue": "A comparison in the premises turns into an absolute claim in the conclusion.",
+      "method": "X < Y does not make X small.",
+      "trap": "",
+      "notes": "",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "mental-vs-reality",
+      "title": "Mental state vs reality",
+      "qtypes": [
+        "flaw",
+        "weaken"
+      ],
+      "signals": [
+        "belief"
+      ],
+      "keywords": [],
+      "cue": "A premise about what someone believes, intends or perceives; a conclusion about what is actually the case (or the reverse).",
+      "method": "Keep the belief operator on. B(a) is not a.",
+      "trap": "",
+      "notes": "",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "main-explanation",
+      "title": "Main conclusion is the explanation, not the phenomenon",
+      "qtypes": [
+        "main"
+      ],
+      "signals": [
+        "causal"
+      ],
+      "keywords": [],
+      "cue": "The argument sets out to explain a phenomenon.",
+      "method": "The main conclusion is the explanation of the phenomenon.",
+      "trap": "The AC that restates the phenomenon itself.",
+      "notes": "",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "parallel-line",
+      "title": "Parallel: sync the inference line",
+      "qtypes": [
+        "parallel",
+        "parallel_flaw"
+      ],
+      "signals": [],
+      "keywords": [],
+      "cue": "Any parallel stem, before diagramming.",
+      "method": "The inference line must be synced with the stim's transition from premise to conclusion. Put the line where the \"so\" is, so you track the whole conclusion — including a conditional conclusion like \"if the next is not …, it will probably not involve …\".",
+      "trap": "",
+      "notes": "(past) B|P    P→m <=3\n_____________________\n(next) !B →l <=3",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "parallel-meta",
+      "title": "Parallel: match meta-properties first",
+      "qtypes": [
+        "parallel",
+        "parallel_flaw"
+      ],
+      "signals": [],
+      "keywords": [],
+      "cue": "Before starting to match the variables in the argument itself.",
+      "method": "First identify salient \"meta-properties\" of the argument, e.g. \"two independently sufficient premises supporting a conclusion\". Pick the AC that matches on that.",
+      "trap": "An AC's configuration of variables may not match the stim's at all and still be the only argument that matches the meta-property.",
+      "notes": "",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "parallel-flaw-valid",
+      "title": "Parallel Flaw: if your diagram is valid, it's the wrong diagram",
+      "qtypes": [
+        "parallel_flaw",
+        "parallel"
+      ],
+      "signals": [
+        "belief"
+      ],
+      "keywords": [],
+      "cue": "You've formalized the stimulus and are about to match it.",
+      "method": "If you wrote a correct formal argument for a Parallel Flaw question, you wrote the wrong argument. Likewise, if you wrote an incorrect formal argument for a Parallel Reasoning question, you wrote the wrong argument.",
+      "trap": "",
+      "notes": "WRONG: ET→UFO & UFO→False so ET→False. This is a correct formal argument, and yet the question is Parallel Flaw.\nCORRECT: B(ET)→B(UFO) & UFO→False so ET→False. Incorrect, because B(a)→B(b) does not imply a→b, as that argument needs.",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    },
+    {
+      "id": "evaluate-two-way",
+      "title": "Evaluate: the two-way test",
+      "qtypes": [
+        "evaluate"
+      ],
+      "signals": [],
+      "keywords": [],
+      "cue": "Any Evaluate stem.",
+      "method": "Pick the answer which, if taken to be true, either strengthens or weakens the argument, and if taken to be false, does the opposite.",
+      "trap": "",
+      "notes": "",
+      "examples": [],
+      "created": "2026-12-24T00:00:00",
+      "updated": "2026-12-24T00:00:00"
+    }
+  ]
+}
