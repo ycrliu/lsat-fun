@@ -214,23 +214,29 @@ function rebuildQueue(keepCurrent) {
   }
   S.queue = list;
   S.pos = 0;
+  S.session = new Map(keepCurrent && S.cur ? [[S.cur.qid, S.cur]] : []);
   if (!keepCurrent || !S.cur) startQuestion();
 }
 function startQuestion() {
   stopTimer();
   const qid = S.queue[S.pos];
-  S.cur = qid ? {
-    qid, selected: null, out: new Set(), submitted: false, correct: null,
-    started: Date.now(), seconds: 0, hint: 0, open: new Set(), noteFor: new Set(),
-  } : null;
-  if (S.cur) startTimer();
+  if (!qid) { S.cur = null; return; }
+  // Coming back to a question restores it as you left it (answered ones stay answered).
+  S.cur = S.session.get(qid) || { qid, selected: null, out: new Set(), submitted: false, correct: null, seconds: 0, hint: 0, open: new Set() };
+  S.session.set(qid, S.cur);
+  if (!S.cur.submitted) {
+    S.cur.started = Date.now() - S.cur.seconds * 1000;   // the clock resumes where it stopped
+    startTimer();
+  }
 }
 function openQuestion(qid) {
   if (!S.byId.has(qid)) return toast(`${qid} is not in the imported set`);
   const current = S.queue[S.pos];
   S.queue = S.queue.filter((id, i) => id !== qid || i === S.pos);
-  S.pos = Math.max(0, S.queue.indexOf(current));
-  if (current !== qid) S.queue.splice(S.pos, S.cur && S.cur.submitted ? 1 : 0, qid);
+  S.pos = current ? S.queue.indexOf(current) : S.queue.length;
+  if (S.cur && !S.cur.submitted) S.cur.seconds = Math.round((Date.now() - S.cur.started) / 1000);
+  if (current !== qid) S.queue.splice(S.pos, 0, qid);
+  if (S.session.get(qid) && S.session.get(qid).submitted) S.session.delete(qid);   // reopening = a fresh try
   S.view = 'practice';
   startQuestion();
   render();
@@ -356,7 +362,7 @@ function renderHints(q) {
 function renderPractice() {
   if (!S.cur) {
     return `${renderFilters()}<div class="panel"><h2>${S.queue.length ? 'End of the queue' : 'No questions match these filters'}</h2>
-      <div class="row"><button class="primary" data-action="restart">Start the queue again</button><button data-action="f-clear">Clear filters</button></div></div>`;
+      <div class="row">${S.queue.length ? '<button data-action="back">← Back</button>' : ''}<button class="primary" data-action="restart">Start the queue again</button><button data-action="f-clear">Clear filters</button></div></div>`;
   }
   const q = S.byId.get(S.cur.qid);
   const c = S.cur;
@@ -393,6 +399,8 @@ function renderPractice() {
   return `${renderFilters()}<div class="practice">
     <section class="panel">
       <div class="qmeta"><span>${esc(qTitle(q))}</span><span>·</span><span>${S.pos + 1} of ${S.queue.length}</span>
+        <button class="small ghost nav" data-action="back" ${S.pos === 0 ? 'disabled' : ''} title="Previous question (←)">← Back</button>
+        <button class="small ghost nav" data-action="next" title="Next question (→)">Forward →</button>
         <span class="spacer"></span><span class="timer" id="timer">${clock(c.seconds)}</span>
         <button class="star ${meta.star ? 'on' : ''}" data-action="star" title="Star this question">${meta.star ? '★' : '☆'}</button></div>
       <div class="stimulus">${q.stimulus.split('\n\n').map((p) => `<p>${esc(p)}</p>`).join('')}</div>
@@ -610,12 +618,17 @@ async function submit() {
   store.addAttempt({ qid: q.id, selected: c.selected, correct: c.correct, seconds: c.seconds, hints: c.hint, patterns_seen: seen });
   render();
 }
-function next() {
-  S.pos += 1;
+function go(delta) {
+  const to = S.pos + delta;
+  if (to < 0 || to > S.queue.length) return;
+  if (S.cur && !S.cur.submitted) S.cur.seconds = Math.round((Date.now() - S.cur.started) / 1000);
+  S.pos = to;
   startQuestion();
   render();
   window.scrollTo(0, 0);
 }
+const next = () => go(1);
+const back = () => go(-1);
 function revealHint() {
   const c = S.cur;
   if (!c || c.submitted) return;
@@ -635,7 +648,7 @@ const actions = {
   keys: () => $('#keys').showModal(),
   select: (el) => { const c = S.cur; if (c.submitted) return; c.selected = c.selected === el.dataset.letter ? null : el.dataset.letter; c.out.delete(el.dataset.letter); render(); },
   strike: (el) => { const c = S.cur; const l = el.dataset.letter; if (c.out.has(l)) c.out.delete(l); else { c.out.add(l); if (c.selected === l) c.selected = null; } render(); },
-  submit, next, skip: next,
+  submit, next, back, skip: next,
   hint: revealHint,
   restart: () => { rebuildQueue(false); render(); },
   star: async () => { const id = S.cur.qid; await saveMeta(id, { star: !(S.qmeta[id] && S.qmeta[id].star) }); render(); },
@@ -718,7 +731,10 @@ document.addEventListener('keydown', (ev) => {
   if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
   const tag = ev.target.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.querySelector('dialog[open]')) return;
-  if (S.view !== 'practice' || !S.cur) return;
+  if (S.view !== 'practice') return;
+  if (ev.key === 'ArrowLeft') { ev.preventDefault(); return back(); }
+  if (ev.key === 'ArrowRight' && S.cur) { ev.preventDefault(); return next(); }
+  if (!S.cur) return;
   const c = S.cur;
   const key = ev.key.toLowerCase();
   const letter = 'abcde'.includes(key) && key.length === 1 ? key.toUpperCase() : ('12345'.includes(key) && key.length === 1 ? LETTERS[+key - 1] : null);
